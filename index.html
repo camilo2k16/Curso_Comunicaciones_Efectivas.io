@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Virtual: Comunicación Efectiva en Entornos Digitales</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #1a3c6e 0%, #2d6fa3 100%); color: white; padding: 0; }
+  .header-top { display: flex; align-items: center; padding: 16px 32px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .logo span { color: #f0c040; }
+  .header-nav { margin-left: auto; display: flex; gap: 24px; font-size: 14px; }
+  .header-nav a { color: rgba(255,255,255,0.85); text-decoration: none; cursor: pointer; }
+  .header-nav a:hover { color: white; }
+  .course-banner { padding: 40px 32px 32px; }
+  .course-tag { background: #f0c040; color: #1a3c6e; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 3px; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 12px; }
+  .course-title { font-size: 28px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+  .course-subtitle { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 20px; max-width: 700px; }
+  .course-meta { display: flex; gap: 24px; font-size: 13px; color: rgba(255,255,255,0.8); flex-wrap: wrap; }
+  .course-meta span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; background: #f0c040; border-radius: 50%; display: inline-block; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: rgba(255,255,255,0.15); height: 5px; margin-top: 20px; border-radius: 3px; }
+  .progress-bar { background: #f0c040; height: 100%; width: 25%; border-radius: 3px; }
+  .progress-text { font-size: 12px; margin-top: 6px; color: rgba(255,255,255,0.7); }
+
+  /* LAYOUT */
+  .layout { display: flex; max-width: 1200px; margin: 0 auto; padding: 28px 24px; gap: 24px; }
+
+  /* SIDEBAR */
+  .sidebar { width: 280px; flex-shrink: 0; }
+  .sidebar-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 18px; }
+  .sidebar-header { background: #1a3c6e; color: white; padding: 12px 16px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .module-list { list-style: none; }
+  .module-item { border-bottom: 1px solid #f0f2f5; }
+  .module-item:last-child { border-bottom: none; }
+  .module-link { display: flex; align-items: center; padding: 12px 16px; gap: 10px; cursor: pointer; font-size: 13px; transition: background 0.2s; text-decoration: none; color: #333; }
+  .module-link:hover { background: #f0f6ff; }
+  .module-link.active { background: #eaf2ff; color: #1a3c6e; font-weight: 600; border-left: 3px solid #2d6fa3; }
+  .module-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .icon-done { background: #d4edda; color: #28a745; }
+  .icon-active { background: #cce5ff; color: #2d6fa3; }
+  .icon-lock { background: #f0f0f0; color: #aaa; }
+  .module-num { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+  /* TOOLS CARD */
+  .tool-item { display: flex; align-items: center; padding: 10px 16px; gap: 12px; border-bottom: 1px solid #f0f2f5; font-size: 13px; cursor: pointer; }
+  .tool-item:last-child { border-bottom: none; }
+  .tool-item:hover { background: #f8f9fa; }
+  .tool-badge { background: #ff5a5f; color: white; font-size: 10px; border-radius: 10px; padding: 1px 6px; margin-left: auto; }
+
+  /* MAIN CONTENT */
+  .main-content { flex: 1; min-width: 0; }
+  .breadcrumb { font-size: 12px; color: #888; margin-bottom: 16px; }
+  .breadcrumb span { color: #2d6fa3; cursor: pointer; }
+
+  /* VIDEO AREA */
+  .video-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 20px; }
+  .video-container { background: #1a1a2e; position: relative; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .video-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0d1b3e 0%, #1a3c6e 50%, #0d1b3e 100%); }
+  .video-content { position: relative; z-index: 1; text-align: center; color: white; }
+  .play-btn { width: 64px; height: 64px; background: rgba(255,255,255,0.15); border: 2px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; cursor: pointer; font-size: 24px; backdrop-filter: blur(4px); }
+  .play-btn:hover { background: rgba(255,255,255,0.25); }
+  .video-title { font-size: 16px; font-weight: 600; }
+  .video-duration { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+  .video-controls { display: flex; align-items: center; padding: 10px 16px; background: #f8f9fa; gap: 12px; }
+  .vc-btn { background: #2d6fa3; color: white; border: none; border-radius: 6px; padding: 6px 14px; font-size: 12px; cursor: pointer; }
+  .vc-btn.secondary { background: white; color: #2d6fa3; border: 1px solid #2d6fa3; }
+  .time-badge { font-size: 12px; color: #666; margin-left: auto; }
+
+  /* CONTENT CARD */
+  .content-card { background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 20px; overflow: hidden; }
+  .content-card-header { padding: 16px 20px; border-bottom: 1px solid #f0f2f5; display: flex; align-items: center; gap: 10px; }
+  .content-card-title { font-size: 15px; font-weight: 700; color: #1a3c6e; }
+  .content-card-body { padding: 20px; }
+  .content-card-body p { font-size: 14px; line-height: 1.7; color: #555; margin-bottom: 12px; }
+  .content-card-body p:last-child { margin-bottom: 0; }
+
+  /* OBJECTIVES */
+  .obj-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .obj-item { background: #f0f6ff; border-left: 3px solid #2d6fa3; border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #333; }
+
+  /* ACTIVITIES */
+  .activity-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f2f5; }
+  .activity-item:last-child { border-bottom: none; }
+  .act-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .act-blue { background: #cce5ff; }
+  .act-green { background: #d4edda; }
+  .act-orange { background: #fff3cd; }
+  .act-purple { background: #e2d9f3; }
+  .act-info { flex: 1; }
+  .act-title { font-size: 14px; font-weight: 600; color: #1a3c6e; margin-bottom: 3px; }
+  .act-desc { font-size: 13px; color: #666; line-height: 1.5; }
+  .act-due { font-size: 11px; color: #888; margin-top: 5px; }
+  .act-status { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; }
+  .status-open { background: #d4edda; color: #28a745; }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-locked { background: #f0f0f0; color: #999; }
+
+  /* FORUM */
+  .forum-item { padding: 14px 0; border-bottom: 1px solid #f0f2f5; }
+  .forum-item:last-child { border-bottom: none; }
+  .forum-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .avatar-1 { background: #2d6fa3; }
+  .avatar-2 { background: #28a745; }
+  .avatar-3 { background: #e67e22; }
+  .forum-user { font-size: 13px; font-weight: 600; }
+  .forum-time { font-size: 11px; color: #aaa; margin-left: auto; }
+  .forum-msg { font-size: 13px; color: #555; line-height: 1.6; padding-left: 42px; }
+  .forum-reply { font-size: 12px; color: #2d6fa3; padding-left: 42px; margin-top: 6px; cursor: pointer; }
+
+  /* EVALUATION */
+  .eval-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .eval-table th { background: #1a3c6e; color: white; padding: 10px 12px; text-align: left; font-weight: 600; }
+  .eval-table td { padding: 10px 12px; border-bottom: 1px solid #f0f2f5; }
+  .eval-table tr:hover td { background: #f8f9fa; }
+  .pct-bar { background: #e0e0e0; border-radius: 4px; height: 6px; margin-top: 4px; overflow: hidden; }
+  .pct-fill { background: #2d6fa3; height: 100%; border-radius: 4px; }
+
+  /* TABS */
+  .tabs { display: flex; border-bottom: 2px solid #e0e0e0; margin-bottom: 20px; gap: 0; }
+  .tab { padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer; color: #888; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab.active { color: #2d6fa3; border-bottom-color: #2d6fa3; }
+
+  /* TUTOR CARD */
+  .tutor-card { display: flex; gap: 16px; align-items: flex-start; }
+  .tutor-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #1a3c6e, #2d6fa3); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; flex-shrink: 0; }
+  .tutor-info h4 { font-size: 15px; font-weight: 700; color: #1a3c6e; margin-bottom: 4px; }
+  .tutor-info p { font-size: 13px; color: #666; line-height: 1.5; }
+  .tutor-tags { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .tag { background: #eaf2ff; color: #2d6fa3; font-size: 11px; padding: 3px 10px; border-radius: 10px; }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+  .stat-num { font-size: 26px; font-weight: 700; color: #1a3c6e; }
+  .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+  @media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .obj-list { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Edu<span>Virtual</span></div>
+    <nav class="header-nav">
+      <a>Inicio</a>
+      <a>Mis Cursos</a>
+      <a>Foros</a>
+      <a>Recursos</a>
+      <a>📧 Mensajes (2)</a>
+    </nav>
+  </div>
+  <div class="course-banner">
+    <div class="course-tag">📡 Educación Virtual</div>
+    <div class="course-title">Comunicación Efectiva en Entornos Digitales</div>
+    <div class="course-subtitle">Desarrolla competencias comunicativas para entornos laborales y académicos digitales. Incluye escritura digital, presentaciones virtuales y gestión de equipos remotos.</div>
+    <div class="course-meta">
+      <span><span class="dot"></span>Docente: Mg. Andrea Ríos Vargas</span>
+      <span><span class="dot"></span>Duración: 6 semanas</span>
+      <span><span class="dot"></span>Modalidad: 100% Virtual – Asincrónica</span>
+      <span><span class="dot"></span>Nivel: Básico–Intermedio</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="progress-text">Progreso: 25% completado — Módulo 1 en curso</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div style="max-width:1200px;margin:0 auto;padding:20px 24px 0;">
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">124</div>
+      <div class="stat-label">Estudiantes activos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Módulos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Actividades</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4.7⭐</div>
+      <div class="stat-label">Valoración</div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-header">📚 Módulos del Curso</div>
+      <ul class="module-list">
+        <li class="module-item">
+          <a class="module-link active">
+            <div class="module-icon icon-active">▶</div>
+            <div>
+              <div>Módulo 1: Fundamentos</div>
+              <div class="module-num">Lección 3 de 4</div>
+            </div>
+          </a>
+        </li>
+        <li class="module-item">
+          <a class="module-link">
+            <div class="module-icon icon-done">✓</div>
+            <div>
+              <div>Módulo 2: Escritura Digital</div>
+              <div class="module-num">Completado</div>
+            </div>
+          </a>
+        </li>
+        <li class="module-item">
+          <a class="module-link">
+            <div class="module-icon icon-lock">🔒</div>
+            <div>
+              <div>Módulo 3: Presentaciones</div>
+              <div class="module-num">Bloqueado</div>
+            </div>
+          </a>
+        </li>
+        <li class="module-item">
+          <a class="module-link">
+            <div class="module-icon icon-lock">🔒</div>
+            <div>
+              <div>Módulo 4: Videoconferencias</div>
+              <div class="module-num">Bloqueado</div>
+            </div>
+          </a>
+        </li>
+        <li class="module-item">
+          <a class="module-link">
+            <div class="module-icon icon-lock">🔒</div>
+            <div>
+              <div>Módulo 5: Equipos Remotos</div>
+              <div class="module-num">Bloqueado</div>
+            </div>
+          </a>
+        </li>
+        <li class="module-item">
+          <a class="module-link">
+            <div class="module-icon icon-lock">🔒</div>
+            <div>
+              <div>Módulo 6: Proyecto Final</div>
+              <div class="module-num">Bloqueado</div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-header">🛠️ Herramientas</div>
+      <div class="tool-item">📋 Foro General <span class="tool-badge">3 nuevo</span></div>
+      <div class="tool-item">📅 Cronograma</div>
+      <div class="tool-item">📎 Recursos</div>
+      <div class="tool-item">📊 Mis Calificaciones</div>
+      <div class="tool-item">💬 Chat con Tutor <span class="tool-badge">1 nuevo</span></div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-header">👩‍🏫 Mi Tutor/Docente</div>
+      <div style="padding:16px;">
+        <div class="tutor-card">
+          <div class="tutor-avatar">👩‍💼</div>
+          <div class="tutor-info">
+            <h4>Mg. Andrea Ríos V.</h4>
+            <p>Magíster en Comunicación Digital. Disponible L–V 8am–5pm.</p>
+            <div class="tutor-tags">
+              <span class="tag">Respuesta: 24h</span>
+              <span class="tag">Retroalimentación</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="breadcrumb">
+      <span>Inicio</span> › <span>Mis Cursos</span> › Comunicación Efectiva › Módulo 1
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-card">
+      <div class="video-container">
+        <div class="video-bg"></div>
+        <div class="video-content">
+          <div class="play-btn">▶</div>
+          <div class="video-title">Lección 3: Principios de la Comunicación Digital</div>
+          <div class="video-duration">⏱ Duración: 12:34 minutos</div>
+        </div>
+      </div>
+      <div class="video-controls">
+        <button class="vc-btn">◀ Anterior</button>
+        <button class="vc-btn">Siguiente ▶</button>
+        <button class="vc-btn secondary">📥 Descargar</button>
+        <button class="vc-btn secondary">📝 Notas</button>
+        <span class="time-badge">🕐 Última vez: Hoy 9:15 am</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <div class="tab active">📖 Contenido</div>
+      <div class="tab">✏️ Actividades</div>
+      <div class="tab">💬 Foro</div>
+      <div class="tab">📊 Evaluación</div>
+    </div>
+
+    <!-- OBJETIVOS -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <span style="font-size:18px;">🎯</span>
+        <div class="content-card-title">Objetivos del Módulo 1 – Fundamentos de la Comunicación Digital</div>
+      </div>
+      <div class="content-card-body">
+        <p>Al finalizar este módulo, el estudiante será capaz de reconocer los elementos esenciales de la comunicación en entornos digitales, comprender los diferentes canales y códigos comunicativos, y aplicar estrategias básicas para mensajes claros y efectivos en plataformas virtuales.</p>
+        <ul class="obj-list">
+          <li class="obj-item">🔹 Identificar los componentes del proceso comunicativo digital</li>
+          <li class="obj-item">🔹 Diferenciar comunicación sincrónica y asincrónica</li>
+          <li class="obj-item">🔹 Aplicar netiqueta en correos y foros virtuales</li>
+          <li class="obj-item">🔹 Analizar barreras comunicativas en entornos virtuales</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <span style="font-size:18px;">✏️</span>
+        <div class="content-card-title">Actividades del Módulo</div>
+      </div>
+      <div class="content-card-body">
+        <div class="activity-item">
+          <div class="act-icon act-blue">📖</div>
+          <div class="act-info">
+            <div class="act-title">Lectura: Comunicación en la era digital</div>
+            <div class="act-desc">Lectura obligatoria del capítulo 1 del texto guía. Duración estimada: 30 min.</div>
+            <div class="act-due">📅 Disponible hasta: 30 Abr 2026</div>
+          </div>
+          <span class="act-status status-open">✅ Completada</span>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon act-orange">🎧</div>
+          <div class="act-info">
+            <div class="act-title">Video Lección 3 + Quiz de comprensión</div>
+            <div class="act-desc">Ver el video y completar el quiz de 10 preguntas con 2 intentos permitidos.</div>
+            <div class="act-due">📅 Disponible hasta: 3 May 2026</div>
+          </div>
+          <span class="act-status status-open">▶ En curso</span>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon act-green">💬</div>
+          <div class="act-info">
+            <div class="act-title">Foro: "Mi experiencia comunicativa digital"</div>
+            <div class="act-desc">Publicar un aporte original (mín. 150 palabras) y comentar 2 compañeros.</div>
+            <div class="act-due">📅 Cierre: 5 May 2026</div>
+          </div>
+          <span class="act-status status-pending">⏳ Pendiente</span>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon act-purple">📝</div>
+          <div class="act-info">
+            <div class="act-title">Taller 1: Análisis de un mensaje digital</div>
+            <div class="act-desc">Seleccionar un correo electrónico profesional y analizar sus componentes comunicativos según la teoría vista.</div>
+            <div class="act-due">📅 Entrega: 8 May 2026 | Formato: PDF o DOCX</div>
+          </div>
+          <span class="act-status status-locked">🔒 Bloqueada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORUM PREVIEW -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <span style="font-size:18px;">💬</span>
+        <div class="content-card-title">Foro del Módulo — Participaciones recientes</div>
+      </div>
+      <div class="content-card-body">
+        <div class="forum-item">
+          <div class="forum-header">
+            <div class="avatar avatar-1">SR</div>
+            <div class="forum-user">Sofía Ramírez</div>
+            <div class="forum-time">Hace 2 horas</div>
+          </div>
+          <div class="forum-msg">En mi trabajo usamos principalmente WhatsApp para comunicaciones rápidas, pero noto que muchos mensajes se malinterpretan por falta de contexto. Creo que la netiqueta es esencial para reducir estos problemas...</div>
+          <div class="forum-reply">💬 Responder · 👍 3 me gusta</div>
+        </div>
+        <div class="forum-item">
+          <div class="forum-header">
+            <div class="avatar avatar-2">CM</div>
+            <div class="forum-user">Carlos Moreno</div>
+            <div class="forum-time">Hace 5 horas</div>
+          </div>
+          <div class="forum-msg">Coincido con Sofía. La comunicación asincrónica tiene ventajas en términos de flexibilidad, pero requiere mayor precisión en la escritura para evitar malentendidos en el equipo virtual...</div>
+          <div class="forum-reply">💬 Responder · 👍 5 me gusta</div>
+        </div>
+        <div class="forum-item">
+          <div class="forum-header">
+            <div class="avatar avatar-3">LG</div>
+            <div class="forum-user">👩‍🏫 Mg. Andrea Ríos (Tutora)</div>
+            <div class="forum-time">Hace 1 día</div>
+          </div>
+          <div class="forum-msg">¡Excelentes aportes! Les recuerdo que el foro cierra el 5 de mayo. No olviden revisar la rúbrica de evaluación antes de participar. ¡Ánimo a todos! 🌟</div>
+          <div class="forum-reply">💬 Ver todas las participaciones (18)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVALUATION TABLE -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <span style="font-size:18px;">📊</span>
+        <div class="content-card-title">Sistema de Evaluación del Curso</div>
+      </div>
+      <div class="content-card-body">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Tipo</th>
+              <th>Porcentaje</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Quizzes por módulo</strong><br><span style="color:#888;font-size:12px">6 quizzes, uno por módulo</span></td>
+              <td>Formativa</td>
+              <td>20%<div class="pct-bar"><div class="pct-fill" style="width:20%"></div></div></td>
+              <td><span class="act-status status-open">En progreso</span></td>
+            </tr>
+            <tr>
+              <td><strong>Foros de discusión</strong><br><span style="color:#888;font-size:12px">Participación y calidad</span></td>
+              <td>Formativa</td>
+              <td>20%<div class="pct-bar"><div class="pct-fill" style="width:20%"></div></div></td>
+              <td><span class="act-status status-pending">Pendiente</span></td>
+            </tr>
+            <tr>
+              <td><strong>Talleres escritos</strong><br><span style="color:#888;font-size:12px">3 talleres a lo largo del curso</span></td>
+              <td>Sumativa</td>
+              <td>30%<div class="pct-bar"><div class="pct-fill" style="width:30%"></div></div></td>
+              <td><span class="act-status status-locked">Bloqueado</span></td>
+            </tr>
+            <tr>
+              <td><strong>Proyecto Final</strong><br><span style="color:#888;font-size:12px">Plan de comunicación digital</span></td>
+              <td>Sumativa</td>
+              <td>30%<div class="pct-bar"><div class="pct-fill" style="width:30%"></div></div></td>
+              <td><span class="act-status status-locked">Bloqueado</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;font-size:12px;color:#888;">⚠️ Nota mínima aprobatoria: 3.0/5.0. Las actividades formativas tienen retroalimentación inmediata. Las sumativas se califican en máximo 5 días hábiles.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
